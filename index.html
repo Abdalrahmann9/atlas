@@ -124,8 +124,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <a class="btn btn-ghost" href="#shots">شوف الشاشات</a>
     </div>
     <div class="facts">
-      <div class="fact"><b>٧٥</b><span>اختبار ذاتي ناجح</span></div>
-      <div class="fact"><b>٦٩</b><span>فحص جودة</span></div>
+      <div class="fact"><b data-stat="selfcheck">٧٩</b><span data-stat="selfcheck-note">فحص ذاتي ناجح · ٢ متخطى · ٠ فشل</span></div>
+      <div class="fact"><b data-stat="quality">٦٩/٦٩</b><span>فحص جودة</span></div>
       <div class="fact"><b>٣</b><span>مستويات موافقة</span></div>
       <div class="fact"><b>١٠٠٪</b><span>على جهازك</span></div>
     </div>
@@ -161,13 +161,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <figcaption>الشاشة الرئيسية: المحادثة، الاقتراحات، والكومبوزر — النسخة الحالية.</figcaption>
       </figure>
     </div>
-    <div class="shots" style="grid-template-columns:1.1fr .9fr;margin-top:16px;align-items:start">
-      <figure>
-        <img src="shot-trial.webp" alt="اقتراحات ATLAS في أول المحادثة" loading="lazy">
-        <figcaption>اقتراحات جاهزة في أول المحادثة.</figcaption>
-      </figure>
-      <figure>
-        <img src="shot-sidebar.webp" alt="سايدبار ATLAS" loading="lazy" style="max-height:560px;object-fit:cover;object-position:top center">
+    <div class="shots" style="grid-template-columns:1fr;margin-top:16px;align-items:start">
+      <figure style="max-width:470px;margin:0 auto">
+        <img src="shot-sidebar.webp" alt="سايدبار ATLAS" loading="lazy">
         <figcaption>السايدبار: المحادثات، حالة الأدوات، وحالة الحسابات.</figcaption>
       </figure>
     </div>
@@ -256,6 +252,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </footer>
 <script>
+  if (window.ATLAS_STATS) {
+    var S = window.ATLAS_STATS, ar = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+    document.querySelectorAll('[data-stat="selfcheck"]').forEach(function (el) { el.textContent = ar(S.selfcheck.pass); });
+    document.querySelectorAll('[data-stat="selfcheck-note"]').forEach(function (el) { el.textContent = 'فحص ذاتي ناجح · ' + ar(S.selfcheck.skip) + ' متخطى · ' + ar(S.selfcheck.fail) + ' فشل'; });
+    document.querySelectorAll('[data-stat="quality"]').forEach(function (el) { el.textContent = ar(S.quality.pass) + '/' + ar(S.quality.total); });
+  }
   if (window.ATLAS_VERSION) {
     document.querySelectorAll('[data-atlas-version]').forEach(function (el) {
       el.textContent = window.ATLAS_VERSION;
