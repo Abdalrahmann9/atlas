@@ -659,5 +659,6 @@ if [ -n "${GH_TOKEN:-}" ]; then
     --notes "ATLAS.apk - the Android bridge to the ATLAS program on your PC. Download the file below, allow install from this source, then paste your tunnel URL and token." \
     --latest
   gh release upload atlas-apk "$HERE/ATLAS.apk" --clobber
+  gh release edit atlas-apk --title "ATLAS for Android $VER" --latest
   echo "release updated"
 fi
