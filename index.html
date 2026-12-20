@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATLAS — وكيلك الشخصي على جهازك</title>
+<meta name="description" content="ATLAS وكيل شخصي بيشتغل على كمبيوترك، بيسأل قبل كل تصرف، وبيشتغل ليك إنت لوحدك. مجاني بالكامل.">
+<meta property="og:title" content="ATLAS — وكيلك الشخصي على جهازك">
+<meta property="og:description" content="وكيل شخصي على ويندوز: موافقة قبل كل تصرف، وكلاء متوازيين، أدوات حقيقية، وذاكرة على جهازك.">
+<meta property="og:image" content="shot-main.webp">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="version.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230d0b0a'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23d9a441'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0d0b0a; --bg2:#100d0b; --panel:#171310; --panel2:#1d1815;
+  --gold:#d9a441; --gold2:#f0c76a; --gold-soft:rgba(217,164,65,.14);
+  --text:#ece7df; --muted:#a29a8f; --line:#2a231d; --green:#7fc08a;
+  --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(13,11,10,.82);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:26px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em}
+.orb{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#f6dfa9,#d9a441 45%,#7c5a1d 78%,#2a1f0c);box-shadow:0 0 18px rgba(217,164,65,.35)}
+.nav nav{display:flex;gap:22px;margin-inline-start:auto;font-size:15px;color:var(--muted)}
+.nav nav a:hover{color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:11px 20px;font-weight:600;font-size:15px;border:1px solid transparent;transition:.18s}
+.btn-gold{background:linear-gradient(180deg,#eab958,#d09327);color:#1a1206}
+.btn-gold:hover{filter:brightness(1.08)}
+.btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.hero{position:relative;overflow:hidden;padding:86px 0 40px;text-align:center}
+.hero:before{content:"";position:absolute;inset:-30% 0 auto 0;height:560px;background:radial-gradient(ellipse at 50% 0%,rgba(217,164,65,.20),transparent 62%);pointer-events:none}
+.eyebrow{display:inline-block;font-size:13px;letter-spacing:.14em;color:var(--gold);border:1px solid rgba(217,164,65,.35);border-radius:999px;padding:5px 14px;background:var(--gold-soft)}
+h1{font-size:clamp(46px,8vw,86px);line-height:1;margin:22px 0 10px;letter-spacing:.04em}
+h1 span{background:linear-gradient(180deg,#f7e3b3,#d9a441 60%,#a97722);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font-size:clamp(17px,2.2vw,21px);color:#cfc7bb;max-width:640px;margin:0 auto 8px}
+.sub{color:var(--muted);font-size:15px;max-width:600px;margin:0 auto 30px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:52px 0 10px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 14px}
+.fact b{display:block;font-size:26px;color:var(--gold2);line-height:1.2}
+.fact span{font-size:13px;color:var(--muted)}
+section{padding:72px 0}
+.sec-head{max-width:620px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(26px,3.6vw,36px);margin:0 0 8px}
+.sec-head p{color:var(--muted);margin:0;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold2);margin-bottom:14px;font-size:18px}
+.shots{display:grid;gap:16px;grid-template-columns:1.55fr .45fr;align-items:start}
+.shots figure{display:flex;flex-direction:column}
+.shots figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.shots img{width:100%;height:auto;object-fit:cover;object-position:top center}
+.shots .side img{height:530px}
+.shots figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line)}
+.shots .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.level{border-radius:18px;padding:22px;border:1px solid var(--line);background:var(--panel)}
+.level.primary{border-color:rgba(217,164,65,.5);background:linear-gradient(180deg,rgba(217,164,65,.12),rgba(217,164,65,.03))}
+.level.danger{border-color:rgba(214,92,92,.45);background:linear-gradient(180deg,rgba(214,92,92,.12),rgba(214,92,92,.03))}
+.level h3{margin:0 0 6px;font-size:17px}
+.level p{margin:0;font-size:14px;color:var(--muted)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:14px;left:16px;font-size:34px;font-weight:700;color:rgba(217,164,65,.22)}
+.step h3{margin:0 0 6px;font-size:17px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.dl{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.dl .box{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:26px}
+.dl .box h3{margin:0 0 6px;font-size:20px}
+.dl .box p{color:var(--muted);margin:0 0 18px;font-size:15px}
+code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#0b0908;border:1px solid var(--line);border-radius:7px;padding:2px 7px;font-size:13px;color:#e6d3a6;direction:ltr;display:inline-block}
+ol.stepslist{padding-inline-start:20px;color:var(--muted);font-size:15px}
+ol.stepslist li{margin-bottom:8px}
+.faq{display:grid;gap:12px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin:10px 0 0;font-size:15px}
+footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){
+  .grid,.levels,.steps,.facts,.dl,.shots{grid-template-columns:1fr}
+  .shots .pair{grid-template-columns:1fr}
+  .nav nav{display:none}
+  .hero{padding-top:56px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="orb"></span> ATLAS</a>
+    <nav>
+      <a href="#what">هو إيه</a>
+      <a href="#shots">الشاشات</a>
+      <a href="#approve">الموافقات</a>
+      <a href="#download">التنزيل</a>
+    </nav>
+    <a class="btn btn-gold" href="#download">نزّل التطبيق</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">إصدار <span data-atlas-version>1.0.129</span> · مجاني بالكامل</span>
+    <h1><span>ATLAS</span></h1>
+    <p class="tag">وكيل شخصي بيشتغل على كمبيوترك، بيسأل قبل كل تصرف، وبيشتغل ليك إنت لوحدك.</p>
+    <p class="sub">مش شات بوت في السحابة. برنامج على جهازك: بيفتح ملفات، بيشغّل أوامر، بيقرا صفحات، بيشتغل بكذا وكيل في نفس الوقت — وكل حركة محتاجة موافقتك.</p>
+    <div class="cta">
+      <a class="btn btn-gold" href="#download">حمّل تطبيق الأندرويد</a>
+      <a class="btn btn-ghost" href="#shots">شوف الشاشات</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>٧٥</b><span>اختبار ذاتي ناجح</span></div>
+      <div class="fact"><b>٦٩</b><span>فحص جودة</span></div>
+      <div class="fact"><b>٣</b><span>مستويات موافقة</span></div>
+      <div class="fact"><b>١٠٠٪</b><span>على جهازك</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>هو إيه بالظبط؟</h2>
+      <p>برنامج ويندوز بواجهة عربية كاملة، جوّاه وكيل بيشتغل بدماغ مجانية (Groq وGemini)، وبيتعامل مع جهازك الحقيقي — بس تحت عينك.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="ico">⌘</div><h3>على جهازك مش في السحابة</h3><p>الذاكرة والملفات والمحادثات كلها على الكمبيوتر. مفيش حساب، ومفيش خدمة بتحتفظ بمحادثاتك.</p></div>
+      <div class="card"><div class="ico">✓</div><h3>موافقة قبل كل تصرف</h3><p>قبل ما يكتب ملف أو يشغّل أمر، بيطلع كارت بيوريك المحتوى بالظبط، وتختار: مرة دي، الأداة دي، أو مش دلوقتي.</p></div>
+      <div class="card"><div class="ico">⧉</div><h3>وكلاء متوازيين</h3><p>يقسّم الشغل على كذا وكيل في نفس الوقت، وكل وكيل ليه مجلد معزول خاص بيه — مفيش خلط بين ملفاتهم.</p></div>
+      <div class="card"><div class="ico">🛠</div><h3>أدوات حقيقية</h3><p>كتابة ملفات، تشغيل أوامر، تحميل صفحات، فتح لينكات، سكرين شوت ووصف للشاشة — كلها مسجّلة وبموافقة.</p></div>
+      <div class="card"><div class="ico">✎</div><h3>مستندات وكود</h3><p>دراسة جدوى بأرقام محسوبة، كود بأي لغة، وتصدير المستندات — من نفس المحادثة.</p></div>
+      <div class="card"><div class="ico">⇄</div><h3>من الموبايل</h3><p>نفق مجاني بيفتح باب لبرنامجك من برّه، وتطبيق الأندرويد بيبعت أوامرك لجهازك ويرجّع الرد.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="shots">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>صور من الشاشات</h2>
+      <p>واجهة عربية، RTL، وخط مضمّن — دي شاشات النسخة <span data-atlas-version>1.0.129</span>.</p>
+    </div>
+    <div class="shots" style="grid-template-columns:1fr">
+      <figure>
+        <img src="shot-app.webp" alt="شاشة ATLAS الرئيسية" loading="lazy">
+        <figcaption>الشاشة الرئيسية: المحادثة، الاقتراحات، والكومبوزر — النسخة الحالية.</figcaption>
+      </figure>
+    </div>
+    <div class="shots" style="grid-template-columns:1fr;max-width:720px;margin-top:16px">
+      <figure>
+        <img src="shot-chat.webp" alt="اقتراحات ATLAS في أول المحادثة" loading="lazy">
+        <figcaption>اقتراحات جاهزة في أول المحادثة.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="approve">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>الموافقة قبل التنفيذ</h2>
+      <p>كل تصرف بيعدّي على كارت. الحركة العادية بتديك تلات اختيارات، والحركة الخطرة بتقلّل الاختيارات عن قصد.</p>
+    </div>
+    <div class="levels">
+      <div class="level primary"><h3>اسمح للمرة دي</h3><p>التصرف ده بس، والمرة الجاية يسأل تاني.</p></div>
+      <div class="level"><h3>اسمح بالأداة لحد ما أقفل البرنامج</h3><p>لما تكون واثق في الأداة وبتكرّر نفس الشغل. الاختيار ده مش موجود في الحركات الخطرة.</p></div>
+      <div class="level danger"><h3>مش دلوقتي</h3><p>يرجع يطلب منك تاني بعدين. الحركة الخطرة (زي أمر بيمسح حاجة) بتديك اختيارين بس، وزرار السماح فيها أقل بروز.</p></div>
+    </div>
+    
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>إزاي يشتغل على الموبايل</h2>
+      <p>التطبيق مش نسخة تانية من البرنامج — ده باب لبرنامجك اللي على الكمبيوتر.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>شغّل ATLAS على ويندوز</h3><p>البرنامج على ويندوز ١٠/١١، وبيشتغل من مجلد المشروع على جهازك.</p></div>
+      <div class="step"><h3>افتح النفق</h3><p>من جوه البرنامج اضغط زرار تنزيل cloudflared، وشغّل النفق — بيطلعلك رابط <code>https</code> عام ومجاني.</p></div>
+      <div class="step"><h3>الصق الرابط في التطبيق</h3><p>افتح تطبيق ATLAS على الموبايل، حط الرابط والتوكن، واضغط اتصال. من هنا تبعت أوامرك من أي مكان.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>التنزيل</h2>
+      <p>كل حاجة مجانية. مفيش اشتراك، ومفيش حساب متجر بلاي.</p>
+    </div>
+    <div class="dl">
+      <div class="box">
+        <h3>تطبيق الأندرويد (APK)</h3>
+        <p>غلاف خفيف بيفتح على برنامجك: بتحط رابط النفق والتوكن، وتبعت أوامرك وتشوف الرد.</p>
+        <a class="btn btn-gold" href="https://github.com/Abdalrahmann9/atlas/releases/latest/download/ATLAS.apk">حمّل ATLAS.apk</a>
+        <ol class="stepslist">
+          <li>نزّل الملف من اللينك اللي فوق (من متصفح الموبايل).</li>
+          <li>لو Chrome حذّرك إن الملف مش من المتجر، اضغط «تنزيل على أي حال» واسمح بالتثبيت من مصدر غير معروف.</li>
+          <li>افتح التطبيق، وحط رابط النفق والتوكن، واضغط «اتصال».</li>
+        </ol>
+      </div>
+      <div class="box">
+        <h3>نسخة الويندوز</h3>
+        <p>نسخة الويندوز مش منشورة هنا. الباكدج بيتسلّم على حسابك، وبيتثبّت على الملفات الموجودة بأمر واحد.</p>
+        <p style="margin-bottom:10px">المتطلبات: ويندوز ١٠/١١، بايثون ٣.١٢ أو أحدث.</p>
+        <p style="margin:0"><kbd>ATLAS <span data-atlas-version>1.0.129</span></kbd></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><h2>أسئلة سريعة</h2></div>
+    <div class="faq">
+      <details><summary>التطبيق بيشتغل من غير الكمبيوتر؟</summary><p>لأ. التطبيق باب للبرنامج اللي على جهازك؛ الكمبيوتر لازم يكون شغّال والنفق مفتوح.</p></details>
+      <details><summary>الرابط بيتغير كل مرة؟</summary><p>أيوه، النفق المجاني بيعمل رابط جديد كل تشغيل، والرابط القديم بيقف. الصق الجديد في التطبيق.</p></details>
+      <details><summary>بياناتي بتطلع برّه؟</summary><p>الأوامر بتمشي من موبايلك لجهازك على نفق مشفّر (TLS)، والبرنامج نفسه بيشتغل على جهازك. دماغ الوكيل (Groq/Gemini) بتاخد النص اللي إنت بتبعته عشان ترد.</p></details>
+      <details><summary>فيه نسخة آيفون؟</summary><p>لأ. النسخة دي أندرويد (APK) لأنها بتتوزّع ببلاش من غير حساب مطوّر مدفوع.</p></details>
+      <details><summary>محتاج أدفع حاجة؟</summary><p>لأ. البرنامج والدماغ والنفق والتطبيق — كلهم على خطط مجانية.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ATLAS · إصدار <span data-atlas-version>1.0.129</span></span>
+    <span>اتبنى على ويندوز بـ PySide6 · وكيل شخصي مجاني</span>
+  </div>
+</footer>
+<script>
+  if (window.ATLAS_VERSION) {
+    document.querySelectorAll('[data-atlas-version]').forEach(function (el) {
+      el.textContent = window.ATLAS_VERSION;
+    });
+  }
+</script>
+</body>
+</html>
